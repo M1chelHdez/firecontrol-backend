@@ -163,14 +163,3 @@ No ejecutes `docker compose down -v` solamente que quieras borrar también los d
 Incluido en esta base: clientes, sucursales, áreas, proveedores, catálogo de extintores, inspecciones, mantenimientos, detalle por extintor, productos/consumibles, movimientos de almacén, usuarios como entidad, historial de estados, registro básico de notificaciones, dashboard y reportes básicos.
 
 Pendiente de reglas reales: pasos exactos de recolección/recepción/taller/recarga/entrega; transiciones permitidas; checklist oficial; consumo automático de materiales al realizar mantenimiento; fotos, firmas y documentos; envío automático de alertas/notificaciones; QR imprimible; portal de cliente; cotizaciones y compras. No se fijan esos procesos como definitivos hasta validarlos con la operación real.
-
-## Git
-
-```bash
-git init
-git add .
-git commit -m "feat: ampliar estructura modular inicial de FireControl"
-git branch -M main
-git remote add origin https://github.com/USUARIO/firecontrol-backend.git
-git push -u origin main
-```
