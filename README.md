@@ -1,6 +1,6 @@
 # FireControl Backend 0.3.1
 
-Backend corregido y preparado para pruebas manuales de FireControl. Arquitectura de **monolito modular** con Java 17, Spring Boot, PostgreSQL, Spring Data JPA, Flyway, Spring Security y OpenAPI.
+Backend corregido y preparado para pruebas manuales de FireControl. Arquitectura de **monolito modular** con Java, Spring Boot, PostgreSQL, Spring Data JPA, Flyway, Spring Security y OpenAPI.
 
 ## Paquetes principales
 
@@ -156,7 +156,7 @@ Detener y eliminar el contenedor (el volumen persiste):
 docker compose down
 ```
 
-No ejecutes `docker compose down -v` salvo que quieras borrar también los datos de la base.
+No ejecutes `docker compose down -v` solamente que quieras borrar también los datos de la base.
 
 ## Estado del alcance
 
@@ -174,5 +174,3 @@ git branch -M main
 git remote add origin https://github.com/USUARIO/firecontrol-backend.git
 git push -u origin main
 ```
-
-Para trabajar en equipo, crear `develop` y ramas `feature/nombre-modulo`. Sustituye la URL por la del repositorio real.
