@@ -29,11 +29,9 @@ com.firecontrol
 └── reportes             # Consultas de vencimientos y stock bajo
 ```
 
-`salud` se retiró como paquete independiente. El estado técnico de la API está en `configuracion` (`GET /api/v1/sistema/estado`) y Actuator expone `/actuator/health`. `comun` se renombró a `compartido`.
-
 ## Requisitos
 
-- JDK 17
+- JDK
 - Maven 3.9+
 - Docker Desktop (Windows) o Docker Engine
 - Git
@@ -164,7 +162,7 @@ No ejecutes `docker compose down -v` salvo que quieras borrar también los datos
 
 Incluido en esta base: clientes, sucursales, áreas, proveedores, catálogo de extintores, inspecciones, mantenimientos, detalle por extintor, productos/consumibles, movimientos de almacén, usuarios como entidad, historial de estados, registro básico de notificaciones, dashboard y reportes básicos.
 
-Pendiente de reglas reales con Jairo: pasos exactos de recolección/recepción/taller/recarga/entrega; transiciones permitidas; checklist oficial; consumo automático de materiales al realizar mantenimiento; fotos, firmas y documentos; envío automático de alertas/notificaciones; QR imprimible; portal de cliente; cotizaciones y compras. No se fijan esos procesos como definitivos hasta validarlos con la operación real.
+Pendiente de reglas reales: pasos exactos de recolección/recepción/taller/recarga/entrega; transiciones permitidas; checklist oficial; consumo automático de materiales al realizar mantenimiento; fotos, firmas y documentos; envío automático de alertas/notificaciones; QR imprimible; portal de cliente; cotizaciones y compras. No se fijan esos procesos como definitivos hasta validarlos con la operación real.
 
 ## Git
 
