@@ -1,0 +1,1682 @@
+{
+  "info": {
+    "name": "FireControl API - Flujo de pruebas manuales 0.3.1",
+    "description": "Colección alineada con los controladores y entidades del backend FireControl 0.3.1. Ejecutar carpetas 01 a 13 en orden. Los scripts únicamente guardan IDs devueltos por la API; no ejecutan aserciones automatizadas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{usuario}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{contrasena}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "usuario",
+      "value": "admin"
+    },
+    {
+      "key": "contrasena",
+      "value": "FireControl_Local_2026!"
+    },
+    {
+      "key": "clienteId",
+      "value": ""
+    },
+    {
+      "key": "proveedorId",
+      "value": ""
+    },
+    {
+      "key": "sucursalId",
+      "value": ""
+    },
+    {
+      "key": "areaId",
+      "value": ""
+    },
+    {
+      "key": "extintorId",
+      "value": ""
+    },
+    {
+      "key": "inspeccionId",
+      "value": ""
+    },
+    {
+      "key": "productoId",
+      "value": ""
+    },
+    {
+      "key": "mantenimientoId",
+      "value": ""
+    },
+    {
+      "key": "detalleMantenimientoId",
+      "value": ""
+    },
+    {
+      "key": "movimientoId",
+      "value": ""
+    },
+    {
+      "key": "notificacionId",
+      "value": ""
+    },
+    {
+      "key": "historialId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Clientes",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente Demo FireControl\",\n  \"rfc\": \"XAXX010101000\",\n  \"correo\": \"contacto@cliente-demo.mx\",\n  \"telefono\": \"2281234567\",\n  \"direccion\": \"Xalapa, Veracruz, México\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"clienteId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "{{clienteId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "{{clienteId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente Demo FireControl\",\n  \"rfc\": \"XAXX010101000\",\n  \"correo\": \"contacto@cliente-demo.mx\",\n  \"telefono\": \"2281234567\",\n  \"direccion\": \"Xalapa, Veracruz, México\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Proveedores",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proveedores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proveedores"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Proveedor Demo de Extintores\",\n  \"rfc\": \"XAXX010101001\",\n  \"contacto\": \"María López\",\n  \"correo\": \"ventas@proveedor-demo.mx\",\n  \"telefono\": \"2287654321\",\n  \"direccion\": \"Xalapa, Veracruz, México\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"proveedorId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proveedores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proveedores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Proveedor Demo de Extintores\",\n  \"rfc\": \"XAXX010101001\",\n  \"contacto\": \"María López\",\n  \"correo\": \"ventas@proveedor-demo.mx\",\n  \"telefono\": \"2287654321\",\n  \"direccion\": \"Xalapa, Veracruz, México\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Sucursales",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sucursales"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{clienteId}}\",\n  \"nombre\": \"Sucursal Centro\",\n  \"direccion\": \"Centro, Xalapa, Veracruz\",\n  \"contacto\": \"Juan Pérez\",\n  \"telefono\": \"2281112233\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"sucursalId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursales",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sucursales"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursales/{{sucursalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sucursales",
+                "{{sucursalId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursales/{{sucursalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sucursales",
+                "{{sucursalId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{clienteId}}\",\n  \"nombre\": \"Sucursal Centro\",\n  \"direccion\": \"Centro, Xalapa, Veracruz\",\n  \"contacto\": \"Juan Pérez\",\n  \"telefono\": \"2281112233\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Áreas",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/areas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "areas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sucursalId\": \"{{sucursalId}}\",\n  \"nombre\": \"Almacén principal\",\n  \"descripcion\": \"Área de almacenamiento de extintores\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"areaId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/areas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "areas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/areas/{{areaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "areas",
+                "{{areaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/areas/{{areaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "areas",
+                "{{areaId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sucursalId\": \"{{sucursalId}}\",\n  \"nombre\": \"Almacén principal\",\n  \"descripcion\": \"Área de almacenamiento de extintores\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Extintores",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/extintores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "extintores"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"EXT-DEMO-001\",\n  \"numeroSerie\": \"SERIE-DEMO-001\",\n  \"tipo\": \"PQS\",\n  \"capacidadKg\": 6.0,\n  \"marca\": \"DemoFire\",\n  \"anioFabricacion\": 2024,\n  \"clienteId\": \"{{clienteId}}\",\n  \"sucursalId\": \"{{sucursalId}}\",\n  \"areaId\": \"{{areaId}}\",\n  \"fechaAlta\": \"2026-12-03\",\n  \"ultimaInspeccion\": \"2026-12-03\",\n  \"ultimaRecarga\": \"2026-01-15\",\n  \"proximaRecarga\": \"2027-01-15\",\n  \"estado\": \"DISPONIBLE\",\n  \"codigoQr\": \"QR-EXT-DEMO-001\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"extintorId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/extintores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "extintores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/extintores/{{extintorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "extintores",
+                "{{extintorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/extintores/{{extintorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "extintores",
+                "{{extintorId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"EXT-DEMO-001\",\n  \"numeroSerie\": \"SERIE-DEMO-001\",\n  \"tipo\": \"PQS\",\n  \"capacidadKg\": 6.0,\n  \"marca\": \"DemoFire\",\n  \"anioFabricacion\": 2024,\n  \"clienteId\": \"{{clienteId}}\",\n  \"sucursalId\": \"{{sucursalId}}\",\n  \"areaId\": \"{{areaId}}\",\n  \"fechaAlta\": \"2026-12-03\",\n  \"ultimaInspeccion\": \"2026-12-03\",\n  \"ultimaRecarga\": \"2026-01-15\",\n  \"proximaRecarga\": \"2027-01-15\",\n  \"estado\": \"DISPONIBLE\",\n  \"codigoQr\": \"QR-EXT-DEMO-001\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Inspecciones",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"extintorId\": \"{{extintorId}}\",\n  \"tecnico\": \"Técnico Demo\",\n  \"fecha\": \"2026-12-03T10:00:00\",\n  \"ubicacionCorrecta\": true,\n  \"accesoLibre\": true,\n  \"senalizacion\": true,\n  \"manometro\": true,\n  \"manguera\": true,\n  \"seguroYSello\": true,\n  \"cilindro\": true,\n  \"resultado\": \"SATISFACTORIA\",\n  \"observaciones\": \"Inspección de demostración.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"inspeccionId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/{{inspeccionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                "{{inspeccionId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/{{inspeccionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                "{{inspeccionId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"extintorId\": \"{{extintorId}}\",\n  \"tecnico\": \"Técnico Demo\",\n  \"fecha\": \"2026-12-03T10:00:00\",\n  \"ubicacionCorrecta\": true,\n  \"accesoLibre\": true,\n  \"senalizacion\": true,\n  \"manometro\": true,\n  \"manguera\": true,\n  \"seguroYSello\": true,\n  \"cilindro\": true,\n  \"resultado\": \"SATISFACTORIA\",\n  \"observaciones\": \"Inspección de demostración.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Productos",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "productos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"INS-PQS-001\",\n  \"nombre\": \"Polvo químico seco\",\n  \"categoria\": \"Agente extintor\",\n  \"unidadMedida\": \"KG\",\n  \"stockActual\": 0,\n  \"stockMinimo\": 5,\n  \"costoUnitario\": 85.5,\n  \"precioVenta\": 120.0,\n  \"proveedorId\": \"{{proveedorId}}\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"productoId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "productos",
+                "{{productoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"INS-PQS-001\",\n  \"nombre\": \"Polvo químico seco\",\n  \"categoria\": \"Agente extintor\",\n  \"unidadMedida\": \"KG\",\n  \"stockActual\": 0,\n  \"stockMinimo\": 5,\n  \"costoUnitario\": 85.5,\n  \"precioVenta\": 120.0,\n  \"proveedorId\": \"{{proveedorId}}\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Mantenimientos",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mantenimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mantenimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"MANT-DEMO-001\",\n  \"clienteId\": \"{{clienteId}}\",\n  \"fechaRecepcion\": \"2026-12-03T10:30:00\",\n  \"fechaEntrega\": null,\n  \"estado\": \"RECIBIDO\",\n  \"observaciones\": \"Recepción de demostración.\",\n  \"responsable\": \"Técnico Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"mantenimientoId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mantenimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mantenimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mantenimientos/{{mantenimientoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mantenimientos",
+                "{{mantenimientoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mantenimientos/{{mantenimientoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mantenimientos",
+                "{{mantenimientoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"folio\": \"MANT-DEMO-001\",\n  \"clienteId\": \"{{clienteId}}\",\n  \"fechaRecepcion\": \"2026-12-03T10:30:00\",\n  \"fechaEntrega\": null,\n  \"estado\": \"RECIBIDO\",\n  \"observaciones\": \"Recepción de demostración.\",\n  \"responsable\": \"Técnico Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Detalles de mantenimiento",
+      "item": [
+        {
+          "name": "01 Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/detalles-mantenimiento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "detalles-mantenimiento"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mantenimientoId\": \"{{mantenimientoId}}\",\n  \"extintorId\": \"{{extintorId}}\",\n  \"diagnostico\": \"Revisión general\",\n  \"trabajoRealizado\": \"Inspección inicial y diagnóstico\",\n  \"resultado\": \"PENDIENTE\",\n  \"observaciones\": \"Detalle de demostración.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crea un registro de demostración y guarda su ID en el entorno."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"detalleMantenimientoId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/detalles-mantenimiento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "detalles-mantenimiento"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/detalles-mantenimiento/{{detalleMantenimientoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "detalles-mantenimiento",
+                "{{detalleMantenimientoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/detalles-mantenimiento/{{detalleMantenimientoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "detalles-mantenimiento",
+                "{{detalleMantenimientoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mantenimientoId\": \"{{mantenimientoId}}\",\n  \"extintorId\": \"{{extintorId}}\",\n  \"diagnostico\": \"Revisión general\",\n  \"trabajoRealizado\": \"Inspección inicial y diagnóstico\",\n  \"resultado\": \"PENDIENTE\",\n  \"observaciones\": \"Detalle de demostración.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Movimientos de inventario",
+      "item": [
+        {
+          "name": "01 Registrar entrada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/movimientos-inventario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "movimientos-inventario"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": \"{{productoId}}\",\n  \"tipo\": \"ENTRADA\",\n  \"cantidad\": 20,\n  \"motivo\": \"Carga inicial de prueba\",\n  \"referencia\": \"POSTMAN-OC-001\",\n  \"fecha\": \"2026-12-03T11:00:00\",\n  \"usuario\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"movimientoId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar movimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/movimientos-inventario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "movimientos-inventario"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Registrar salida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/movimientos-inventario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "movimientos-inventario"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": \"{{productoId}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": 3,\n  \"motivo\": \"Consumo de prueba\",\n  \"referencia\": \"POSTMAN-SAL-001\",\n  \"fecha\": \"2026-12-03T11:30:00\",\n  \"usuario\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Historial de estados",
+      "item": [
+        {
+          "name": "01 Registrar cambio de estado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/historial-extintores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "historial-extintores"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"extintorId\": \"{{extintorId}}\",\n  \"estadoAnterior\": \"DISPONIBLE\",\n  \"estadoNuevo\": \"EN_MANTENIMIENTO\",\n  \"fechaCambio\": \"2026-12-03T12:00:00\",\n  \"usuario\": \"admin\",\n  \"observaciones\": \"Cambio manual de prueba.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"historialId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Consultar historial por extintor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/historial-extintores/{{extintorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "historial-extintores",
+                "{{extintorId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Notificaciones",
+      "item": [
+        {
+          "name": "01 Crear notificación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notificaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Inspección registrada\",\n  \"mensaje\": \"Se registró una inspección de demostración.\",\n  \"tipo\": \"INFO\",\n  \"referenciaId\": \"{{extintorId}}\",\n  \"leida\": false,\n  \"fechaCreacion\": \"2026-12-03T12:10:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) { const d=pm.response.json(); if (d.id !== undefined) pm.environment.set(\"notificacionId\", d.id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Listar notificaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notificaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Marcar como leída",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notificaciones/{{notificacionId}}/leida",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notificaciones",
+                "{{notificacionId}}",
+                "leida"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Dashboard y reportes",
+      "item": [
+        {
+          "name": "01 Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "dashboard"
+              ]
+            }
+          }
+        },
+        {
+          "name": "02 Estado del sistema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sistema/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sistema",
+                "estado"
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 Salud Actuator",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "04 Reporte de vencimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reportes/vencimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reportes",
+                "vencimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "05 Reporte de stock bajo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reportes/stock-bajo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reportes",
+                "stock-bajo"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "99 Eliminación (opcional - ejecutar manualmente)",
+      "description": "No ejecutar durante el flujo principal. Las relaciones pueden impedir borrar registros padre mientras existan dependencias.",
+      "item": [
+        {
+          "name": "Eliminar detalle de mantenimiento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/detalles-mantenimiento/{{detalleMantenimientoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "detalles-mantenimiento",
+                "{{detalleMantenimientoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar inspección",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/inspecciones/{{inspeccionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "inspecciones",
+                "{{inspeccionId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar extintor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/extintores/{{extintorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "extintores",
+                "{{extintorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/productos/{{productoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "productos",
+                "{{productoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar mantenimiento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mantenimientos/{{mantenimientoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mantenimientos",
+                "{{mantenimientoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar área",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/areas/{{areaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "areas",
+                "{{areaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar sucursal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sucursales/{{sucursalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sucursales",
+                "{{sucursalId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar proveedor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proveedores/{{proveedorId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proveedores",
+                "{{proveedorId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clientes/{{clienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                "{{clienteId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

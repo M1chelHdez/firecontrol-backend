@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: firecontrol
+  datasource:
+    url: ${FIRECONTROL_DB_URL:jdbc:postgresql://localhost:5432/firecontrol}
+    username: ${FIRECONTROL_DB_USER:firecontrol}
+    password: ${FIRECONTROL_DB_PASSWORD:firecontrol_local}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    time-zone: America/Mexico_City
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+firecontrol:
+  seguridad:
+    usuario: ${FIRECONTROL_ADMIN_USER:admin}
+    contrasena: ${FIRECONTROL_ADMIN_PASSWORD:FireControl_Local_2026!}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
